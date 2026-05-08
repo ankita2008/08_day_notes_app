@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>📝 Notes App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="logo">📝 <span>Notes</span></div>
+  <div class="topbar-right">
+    <div class="search-wrap">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Search notes…" oninput="renderNotes()" />
+    </div>
+    <button class="btn btn-primary" onclick="openEditor()">+ New Note</button>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="stats-row" id="statsRow"></div>
+  <div class="section-header">
+    <h2 id="sectionTitle">All Notes</h2>
+    <span class="count-badge" id="countBadge">0 notes</span>
+  </div>
+  <div id="notesList"></div>
+</main>
+
+<!-- EDITOR MODAL -->
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="editor-box">
+    <div class="editor-header">
+      <span class="editor-title-text" id="editorHeading">New Note</span>
+      <button class="close-btn" onclick="closeEditor()">✕</button>
+    </div>
+
+    <div class="field-label">Title</div>
+    <input type="text" class="field-input" id="noteTitle" placeholder="Give your note a title…" maxlength="80"/>
+
+    <div class="field-label">Content</div>
+    <textarea class="field-textarea" id="noteBody" placeholder="Write anything here…"></textarea>
+
+    <div class="field-label">Color</div>
+    <div class="color-row" id="colorRow"></div>
+
+    <div class="editor-actions">
+      <button class="btn btn-ghost" onclick="closeEditor()">Cancel</button>
+      <button class="btn btn-primary" id="saveBtn" onclick="saveNote()">💾 Save Note</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="dot2"></div>
+  <span id="toastMsg"></span>
+</div>
+
+<script src="script.js">
+</script>
+</body>
+</html>
